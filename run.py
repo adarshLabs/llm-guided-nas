@@ -1,4 +1,5 @@
 import argparse, json, os
+from nats_bench import create
 import random_baseline, re_baseline
 
 def parse_args():
@@ -15,7 +16,8 @@ def main():
     module = random_baseline if args.method=="random" else re_baseline
     out_dir = "results/runs"
     path = os.path.join(out_dir, f"{args.method}_seed{args.seed}.jsonl")
-    records = module.main(seed=args.seed, budget=args.budget, write_files=False)
+    api = create(None, 'tss', verbose=False, fast_mode=True)
+    records = module.main(seed=args.seed, budget=args.budget, write_files=False, api=api)
     os.makedirs(out_dir, exist_ok=True)
     with open(path, "w") as f:
         f.write(json.dumps({"method": args.method, "seed": args.seed}) + "\n")
