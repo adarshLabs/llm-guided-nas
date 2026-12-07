@@ -1,10 +1,10 @@
 import argparse, json, os
 from nats_bench import create
-import random_baseline, re_baseline, ls_baseline
+import random_baseline, re_baseline, ls_baseline, controller
 
 def parse_args():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--method", choices=["random", "re", "ls"], required=True)
+    parser.add_argument("--method", choices=["random", "re", "ls", "llm"], required=True)
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--budget", type=int, default=100)
     parser.add_argument("--dataset", choices=["cifar10"], default="cifar10")
@@ -13,7 +13,7 @@ def parse_args():
 def main():
     args = parse_args()
 
-    module = {"random": random_baseline, "re": re_baseline, "ls": ls_baseline}[args.method]
+    module = {"random": random_baseline, "re": re_baseline, "ls": ls_baseline, "llm":controller}[args.method]
     out_dir = "results/runs"
     path = os.path.join(out_dir, f"{args.method}_seed{args.seed}.jsonl")
     api = create(None, 'tss', verbose=False, fast_mode=True)
@@ -25,6 +25,10 @@ def main():
             f.write(json.dumps({"query": q, "idx": idx, "valid": valid, "test": test}) + "\n")
     
     print("wrote", path)
+    best_idx, best_valid, best_test = max(records, key=lambda l: l[1])
+    distinct = len({r[0] for r in records})
+    print(f"best valid {best_valid:.3f} (test {best_test:.3f}, idx {best_idx}) | distinct {distinct} of {len(records)} queries")
+    
 
 if __name__=="__main__":
     main()

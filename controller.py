@@ -67,20 +67,21 @@ def build_prompt(arch_list, fmt=as_adjacency):
     Reply with the architecture string and nothing else. No explanation, no markdown, no code fences."""
 
 
-def main():
+def main(seed=SEED, budget=MAX_QUERIES, write_files=True, api=None):
     client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
-    api = create(None, 'tss', verbose=False, fast_mode=True)
+    if api is None:
+        api = create(None, 'tss', verbose=False, fast_mode=True)
 
     LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
     #fmt_all = [as_prose, as_nats, as_adjacency]
     fmt = as_nats
-    run_id = f"{datetime.now().strftime('%Y%m%dT%H%M%S')}-s{SEED}-{fmt.__name__}"
+    run_id = f"{datetime.now().strftime('%Y%m%dT%H%M%S')}-s{seed}-{fmt.__name__}"
 
     def log(**fields):
         row = {
             "run_id": run_id,
             "ts": datetime.now(timezone.utc).isoformat(timespec="seconds"),
-            "sampler_seed": SEED,
+            "sampler_seed": seed,
             "llm_seed": LLM_SEED,
             "model": MODEL,
             "temperature": TEMPERATURE,
@@ -99,12 +100,14 @@ def main():
         return valid, test, idx
 
 
-    random.seed(SEED)
+    random.seed(seed)
     arch_list = []
+    records = []
     for n in range(5):
         arch = random_arch(N_NODES)
         acc, test, idx = accuracy_of(arch)
         arch_list.append((arch, acc))
+        records.append((idx, acc, test))
         log(phase="seed", iteration=-1, arch_str=arch.to_arch_str(),
             idx=idx, accuracy=acc,test_accuracy=test, parse_ok=True)
 
@@ -112,7 +115,7 @@ def main():
 
     seen = {a.to_arch_str() for a, _ in arch_list}
     queries = calls = 0
-    while queries< MAX_QUERIES and calls < MAX_CALLS:
+    while len(records)< budget and calls < budget:
         text = client.models.generate_content(
             model=MODEL,
             contents=prompt,
@@ -145,10 +148,13 @@ def main():
             accuracy=accuracy,test_accuracy=test, parse_ok=True, duplicate=False)
 
         arch_list.append((result_arch, accuracy))
+        records.append((idx, accuracy, test))
         prompt  = build_prompt(arch_list, fmt)
 
     log(phase="end", iteration=calls - 1, query=queries,
-        stop_reason="budget" if queries >= MAX_QUERIES else "call_cap")
+        stop_reason="budget" if len(records) >= budget else "call_cap")
+
+    return records
 
 if __name__=="__main__":
     main()
