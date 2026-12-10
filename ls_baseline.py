@@ -66,7 +66,7 @@ def main(seed=0, budget=100, write_files=True, api=None):
             current = None  # no neighbour improves: local optimum, restart
 
     best_idx, best_valid, best_test = max(records, key=lambda r: r[1])
-    print(f"Best: idx={best_idx} valid={best_valid:.3f} test={best_test:.3f}, starts: {starts}")
+    #print(f"Best: idx={best_idx} valid={best_valid:.3f} test={best_test:.3f}, starts: {starts}")
 
     if write_files:
         os.makedirs("results", exist_ok=True)

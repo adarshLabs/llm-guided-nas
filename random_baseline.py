@@ -21,7 +21,7 @@ def main(seed=SEED, budget=100, write_files=True, api=None):
         if idx in seen:
             continue
         seen.add(idx)
-        print(f"{len(records)}th query {idx} test accuracy: {test}")
+        #print(f"{len(records)}th query {idx} test accuracy: {test}")
         records.append((idx, valid, test))
 
     if write_files:

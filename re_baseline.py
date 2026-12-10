@@ -64,8 +64,8 @@ def main(seed = SEED, budget =100, write_files=True, api=None):
             f.write(f"- queries: {len(history)}, unique: {len(set(history))}\n")
             f.write("- setting: CIFAR-10, hp='200', is_random=False, POP=20, SAMPLE=5\n")
 
-    print("Best:", best)
-    print("queries:", len(history), "unique:", len(set(history)))
+    #print("Best:", best)
+    #print("queries:", len(history), "unique:", len(set(history)))
     assert len(history) == budget
     return records
 
