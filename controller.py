@@ -1,4 +1,4 @@
-import os, re, json, random
+import os, re, json, random, time
 from datetime import datetime, timezone
 from pathlib import Path
 from google import genai
@@ -10,12 +10,11 @@ from google.genai import types
 from bench import lookup
 load_dotenv()
 
-MODEL = "gemini-3.5-flash-lite"
+MODEL = "gemini-3.5-flash-lite" # "gemma-4-31b-it"
 TEMPERATURE = 1.0
 SEED = 42
 LLM_SEED = None     # None = unseeded sampling. Set to an int to make calls repeatable.
 MAX_QUERIES = 15     # distinct architectures the LLM may spend
-MAX_CALLS   = 15    # hard stop, so duplicates cannot spin
 LOG_PATH = Path("results/search_runs.jsonl")
 
 # |op~src| repeated per group, groups joined by '+'.
@@ -68,7 +67,8 @@ def build_prompt(arch_list, fmt=as_adjacency):
 
 
 def main(seed=SEED, budget=MAX_QUERIES, write_files=True, api=None):
-    client = genai.Client(api_key=os.environ["GEMINI_API_KEY"])
+    client = genai.Client(api_key=os.environ["GEMINI_API_KEY"], http_options=types.HttpOptions(retry_options=types.HttpRetryOptions(
+        attempts=10, initial_delay=5, max_delay=120)))
     if api is None:
         api = create(None, 'tss', verbose=False, fast_mode=True)
 
@@ -122,7 +122,7 @@ def main(seed=SEED, budget=MAX_QUERIES, write_files=True, api=None):
             config=types.GenerateContentConfig(temperature=TEMPERATURE,
                                                 seed=LLM_SEED)).text
         calls += 1
-
+        
         result_arch = parse_response(text)
         if result_arch is None:
             print(f"iter {calls - 1}: PARSE FAIL <- {text[:90]!r}")
