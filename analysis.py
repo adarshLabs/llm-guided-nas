@@ -1,4 +1,4 @@
-import json
+import json, glob
 from collections import defaultdict
 from statistics import median
 
@@ -12,6 +12,11 @@ with open("results/baselines.jsonl") as f:
         if r["dataset"] in ("cifar-10", "cifar10"):
             runs[(r["method"], r["seed"])].append(r)
 
+
+for path in sorted(glob.glob("results/runs/llm_seed*.jsonl")):
+    lines = open(path).read().splitlines()
+    runs[("llm", json.loads(lines[0])["seed"])] = [json.loads(l) for l in lines[1:]]
+
 regrets = defaultdict(list)
 for (method, seed), rows in runs.items():
     rows.sort(key=lambda r: r["query"])
@@ -22,7 +27,10 @@ for (method, seed), rows in runs.items():
         if i in CHECKPOINTS:
             regrets[(method, i)].append(OPTIMUM - best_test)
 
-for method in ["random", "re", "ls"]:
+    for k in CHECKPOINTS:
+           if len(rows) < k: regrets[(method, k)].append(OPTIMUM - best_test)
+
+for method in ["random", "re", "ls", "llm"]:
     line = [f"{method:7s}"]
     for k in CHECKPOINTS:
         vals = regrets[(method, k)]

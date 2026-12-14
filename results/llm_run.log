@@ -1,0 +1,179 @@
+Direct use of automatic function calling (AFC) in Models.generate_content is not recommended. Instead, we recommend to use AFC in Chat.send_message. Similarly, direct use of AFC in Models.generate_content_stream is not recommended. Instead, we recommend to use AFC in Chat.send_message_stream.
+[2026-12-13 20:11:12] Try to use the default NATS-Bench (topology) path from fast_mode=True and path=None.
+wrote results/runs/llm_seed1.jsonl
+best valid 91.553 (test 94.363, idx 9930) | distinct 21 of 21 queries
+Direct use of automatic function calling (AFC) in Models.generate_content is not recommended. Instead, we recommend to use AFC in Chat.send_message. Similarly, direct use of AFC in Models.generate_content_stream is not recommended. Instead, we recommend to use AFC in Chat.send_message_stream.
+[2026-12-13 20:13:55] Try to use the default NATS-Bench (topology) path from fast_mode=True and path=None.
+wrote results/runs/llm_seed2.jsonl
+best valid 91.553 (test 94.363, idx 9930) | distinct 26 of 26 queries
+Direct use of automatic function calling (AFC) in Models.generate_content is not recommended. Instead, we recommend to use AFC in Chat.send_message. Similarly, direct use of AFC in Models.generate_content_stream is not recommended. Instead, we recommend to use AFC in Chat.send_message_stream.
+[2026-12-13 20:16:56] Try to use the default NATS-Bench (topology) path from fast_mode=True and path=None.
+wrote results/runs/llm_seed3.jsonl
+best valid 91.553 (test 94.363, idx 9930) | distinct 31 of 31 queries
+Direct use of automatic function calling (AFC) in Models.generate_content is not recommended. Instead, we recommend to use AFC in Chat.send_message. Similarly, direct use of AFC in Models.generate_content_stream is not recommended. Instead, we recommend to use AFC in Chat.send_message_stream.
+[2026-12-13 20:19:49] Try to use the default NATS-Bench (topology) path from fast_mode=True and path=None.
+wrote results/runs/llm_seed4.jsonl
+best valid 90.199 (test 93.760, idx 1462) | distinct 15 of 15 queries
+Direct use of automatic function calling (AFC) in Models.generate_content is not recommended. Instead, we recommend to use AFC in Chat.send_message. Similarly, direct use of AFC in Models.generate_content_stream is not recommended. Instead, we recommend to use AFC in Chat.send_message_stream.
+[2026-12-13 20:23:27] Try to use the default NATS-Bench (topology) path from fast_mode=True and path=None.
+wrote results/runs/llm_seed5.jsonl
+best valid 91.607 (test 94.373, idx 6111) | distinct 31 of 31 queries
+Direct use of automatic function calling (AFC) in Models.generate_content is not recommended. Instead, we recommend to use AFC in Chat.send_message. Similarly, direct use of AFC in Models.generate_content_stream is not recommended. Instead, we recommend to use AFC in Chat.send_message_stream.
+[2026-12-13 20:27:25] Try to use the default NATS-Bench (topology) path from fast_mode=True and path=None.
+wrote results/runs/llm_seed6.jsonl
+best valid 91.553 (test 94.363, idx 9930) | distinct 24 of 24 queries
+Direct use of automatic function calling (AFC) in Models.generate_content is not recommended. Instead, we recommend to use AFC in Chat.send_message. Similarly, direct use of AFC in Models.generate_content_stream is not recommended. Instead, we recommend to use AFC in Chat.send_message_stream.
+[2026-12-13 20:30:54] Try to use the default NATS-Bench (topology) path from fast_mode=True and path=None.
+wrote results/runs/llm_seed7.jsonl
+best valid 91.553 (test 94.363, idx 9930) | distinct 20 of 20 queries
+Direct use of automatic function calling (AFC) in Models.generate_content is not recommended. Instead, we recommend to use AFC in Chat.send_message. Similarly, direct use of AFC in Models.generate_content_stream is not recommended. Instead, we recommend to use AFC in Chat.send_message_stream.
+[2026-12-13 20:34:25] Try to use the default NATS-Bench (topology) path from fast_mode=True and path=None.
+wrote results/runs/llm_seed8.jsonl
+best valid 91.553 (test 94.363, idx 9930) | distinct 24 of 24 queries
+Direct use of automatic function calling (AFC) in Models.generate_content is not recommended. Instead, we recommend to use AFC in Chat.send_message. Similarly, direct use of AFC in Models.generate_content_stream is not recommended. Instead, we recommend to use AFC in Chat.send_message_stream.
+[2026-12-13 20:38:39] Try to use the default NATS-Bench (topology) path from fast_mode=True and path=None.
+wrote results/runs/llm_seed9.jsonl
+best valid 91.553 (test 94.363, idx 9930) | distinct 26 of 26 queries
+Direct use of automatic function calling (AFC) in Models.generate_content is not recommended. Instead, we recommend to use AFC in Chat.send_message. Similarly, direct use of AFC in Models.generate_content_stream is not recommended. Instead, we recommend to use AFC in Chat.send_message_stream.
+[2026-12-13 20:43:20] Try to use the default NATS-Bench (topology) path from fast_mode=True and path=None.
+iter 42: PARSE FAIL <- '|nor_conv_3x3~0|+|skip_connect~0|skip_connect~1|+|skip_connect~0|skip_connect~1|skip_conv_'
+wrote results/runs/llm_seed10.jsonl
+best valid 91.284 (test 94.177, idx 582) | distinct 26 of 26 queries
+Direct use of automatic function calling (AFC) in Models.generate_content is not recommended. Instead, we recommend to use AFC in Chat.send_message. Similarly, direct use of AFC in Models.generate_content_stream is not recommended. Instead, we recommend to use AFC in Chat.send_message_stream.
+[2026-12-13 20:46:40] Try to use the default NATS-Bench (topology) path from fast_mode=True and path=None.
+wrote results/runs/llm_seed11.jsonl
+best valid 90.199 (test 93.760, idx 1462) | distinct 9 of 9 queries
+Direct use of automatic function calling (AFC) in Models.generate_content is not recommended. Instead, we recommend to use AFC in Chat.send_message. Similarly, direct use of AFC in Models.generate_content_stream is not recommended. Instead, we recommend to use AFC in Chat.send_message_stream.
+[2026-12-13 20:50:29] Try to use the default NATS-Bench (topology) path from fast_mode=True and path=None.
+wrote results/runs/llm_seed12.jsonl
+best valid 91.553 (test 94.363, idx 9930) | distinct 27 of 27 queries
+Direct use of automatic function calling (AFC) in Models.generate_content is not recommended. Instead, we recommend to use AFC in Chat.send_message. Similarly, direct use of AFC in Models.generate_content_stream is not recommended. Instead, we recommend to use AFC in Chat.send_message_stream.
+[2026-12-13 20:53:57] Try to use the default NATS-Bench (topology) path from fast_mode=True and path=None.
+wrote results/runs/llm_seed13.jsonl
+best valid 91.553 (test 94.363, idx 9930) | distinct 25 of 25 queries
+Direct use of automatic function calling (AFC) in Models.generate_content is not recommended. Instead, we recommend to use AFC in Chat.send_message. Similarly, direct use of AFC in Models.generate_content_stream is not recommended. Instead, we recommend to use AFC in Chat.send_message_stream.
+Direct use of automatic function calling (AFC) in Models.generate_content is not recommended. Instead, we recommend to use AFC in Chat.send_message. Similarly, direct use of AFC in Models.generate_content_stream is not recommended. Instead, we recommend to use AFC in Chat.send_message_stream.
+[2026-12-13 21:01:40] Try to use the default NATS-Bench (topology) path from fast_mode=True and path=None.
+iter 13: PARSE FAIL <- '|nor_conv_3x3~0|+|skip_connect~0|nor_conv_3x3~1|+|skip_connect~0|skip_conv_3x3~1|nor_conv_'
+iter 18: PARSE FAIL <- '|nor_conv_3x3~0|+|skip_connect~0|nor_conv_3x3~1|+|skip_connect~0|skip_conv~1|nor_conv_3x3~'
+wrote results/runs/llm_seed14.jsonl
+best valid 91.553 (test 94.363, idx 9930) | distinct 20 of 20 queries
+Direct use of automatic function calling (AFC) in Models.generate_content is not recommended. Instead, we recommend to use AFC in Chat.send_message. Similarly, direct use of AFC in Models.generate_content_stream is not recommended. Instead, we recommend to use AFC in Chat.send_message_stream.
+[2026-12-13 21:04:06] Try to use the default NATS-Bench (topology) path from fast_mode=True and path=None.
+wrote results/runs/llm_seed15.jsonl
+best valid 91.553 (test 94.363, idx 9930) | distinct 24 of 24 queries
+Direct use of automatic function calling (AFC) in Models.generate_content is not recommended. Instead, we recommend to use AFC in Chat.send_message. Similarly, direct use of AFC in Models.generate_content_stream is not recommended. Instead, we recommend to use AFC in Chat.send_message_stream.
+[2026-12-13 21:08:12] Try to use the default NATS-Bench (topology) path from fast_mode=True and path=None.
+iter 37: PARSE FAIL <- '|nor_conv_3x3~0|+|none~0|skip_connect~1|+|skip_connect~0|skip_connect~1|skip_conv_3x3~2|'
+iter 40: PARSE FAIL <- '|nor_conv_3x3~0|+|none~0|skip_connect~1|+|skip_connect~0|skip_connect~1|skip_conv_3x3~2|'
+iter 44: PARSE FAIL <- '|nor_conv_3x3~0|+|none~0|skip_connect~1|+|skip_connect~0|skip_connect~1|skip_conv_3x3~2|'
+iter 45: PARSE FAIL <- '|nor_conv_3x3~0|+|none~0|skip_connect~1|+|skip_connect~0|skip_connect~1|skip_conv_3x3~2|'
+iter 47: PARSE FAIL <- '|nor_conv_3x3~0|+|none~0|skip_connect~1|+|skip_connect~0|skip_connect~1|skip_conv_3x3~2|'
+iter 49: PARSE FAIL <- '|nor_conv_3x3~0|+|none~0|skip_connect~1|+|skip_connect~0|skip_connect~1|skip_conv_3x3~2|'
+wrote results/runs/llm_seed16.jsonl
+best valid 91.314 (test 94.105, idx 3456) | distinct 22 of 22 queries
+Direct use of automatic function calling (AFC) in Models.generate_content is not recommended. Instead, we recommend to use AFC in Chat.send_message. Similarly, direct use of AFC in Models.generate_content_stream is not recommended. Instead, we recommend to use AFC in Chat.send_message_stream.
+Direct use of automatic function calling (AFC) in Models.generate_content is not recommended. Instead, we recommend to use AFC in Chat.send_message. Similarly, direct use of AFC in Models.generate_content_stream is not recommended. Instead, we recommend to use AFC in Chat.send_message_stream.
+[2026-12-13 21:18:04] Try to use the default NATS-Bench (topology) path from fast_mode=True and path=None.
+wrote results/runs/llm_seed17.jsonl
+best valid 91.553 (test 94.363, idx 9930) | distinct 22 of 22 queries
+Direct use of automatic function calling (AFC) in Models.generate_content is not recommended. Instead, we recommend to use AFC in Chat.send_message. Similarly, direct use of AFC in Models.generate_content_stream is not recommended. Instead, we recommend to use AFC in Chat.send_message_stream.
+Direct use of automatic function calling (AFC) in Models.generate_content is not recommended. Instead, we recommend to use AFC in Chat.send_message. Similarly, direct use of AFC in Models.generate_content_stream is not recommended. Instead, we recommend to use AFC in Chat.send_message_stream.
+[2026-12-14 07:49:49] Try to use the default NATS-Bench (topology) path from fast_mode=True and path=None.
+wrote results/runs/llm_seed18.jsonl
+best valid 90.199 (test 93.760, idx 1462) | distinct 10 of 10 queries
+Direct use of automatic function calling (AFC) in Models.generate_content is not recommended. Instead, we recommend to use AFC in Chat.send_message. Similarly, direct use of AFC in Models.generate_content_stream is not recommended. Instead, we recommend to use AFC in Chat.send_message_stream.
+[2026-12-14 08:02:30] Try to use the default NATS-Bench (topology) path from fast_mode=True and path=None.
+Traceback (most recent call last):
+  File "/Users/tiwariadarsh/Desktop/Project/llm-guided-nas/.venv/lib/python3.11/site-packages/httpx/_transports/default.py", line 101, in map_httpcore_exceptions
+    yield
+  File "/Users/tiwariadarsh/Desktop/Project/llm-guided-nas/.venv/lib/python3.11/site-packages/httpx/_transports/default.py", line 250, in handle_request
+    resp = self._pool.handle_request(req)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tiwariadarsh/Desktop/Project/llm-guided-nas/.venv/lib/python3.11/site-packages/httpcore/_sync/connection_pool.py", line 256, in handle_request
+    raise exc from None
+  File "/Users/tiwariadarsh/Desktop/Project/llm-guided-nas/.venv/lib/python3.11/site-packages/httpcore/_sync/connection_pool.py", line 236, in handle_request
+    response = connection.handle_request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tiwariadarsh/Desktop/Project/llm-guided-nas/.venv/lib/python3.11/site-packages/httpcore/_sync/connection.py", line 103, in handle_request
+    return self._connection.handle_request(request)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tiwariadarsh/Desktop/Project/llm-guided-nas/.venv/lib/python3.11/site-packages/httpcore/_sync/http11.py", line 136, in handle_request
+    raise exc
+  File "/Users/tiwariadarsh/Desktop/Project/llm-guided-nas/.venv/lib/python3.11/site-packages/httpcore/_sync/http11.py", line 106, in handle_request
+    ) = self._receive_response_headers(**kwargs)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tiwariadarsh/Desktop/Project/llm-guided-nas/.venv/lib/python3.11/site-packages/httpcore/_sync/http11.py", line 177, in _receive_response_headers
+    event = self._receive_event(timeout=timeout)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tiwariadarsh/Desktop/Project/llm-guided-nas/.venv/lib/python3.11/site-packages/httpcore/_sync/http11.py", line 231, in _receive_event
+    raise RemoteProtocolError(msg)
+httpcore.RemoteProtocolError: Server disconnected without sending a response.
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/Users/tiwariadarsh/Desktop/Project/llm-guided-nas/run.py", line 34, in <module>
+    main()
+  File "/Users/tiwariadarsh/Desktop/Project/llm-guided-nas/run.py", line 20, in main
+    records = module.main(seed=args.seed, budget=args.budget, write_files=False, api=api)
+              ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tiwariadarsh/Desktop/Project/llm-guided-nas/controller.py", line 119, in main
+    text = client.models.generate_content(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tiwariadarsh/Desktop/Project/llm-guided-nas/.venv/lib/python3.11/site-packages/google/genai/models.py", line 6251, in generate_content
+    response = self._generate_content(
+               ^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tiwariadarsh/Desktop/Project/llm-guided-nas/.venv/lib/python3.11/site-packages/google/genai/models.py", line 4688, in _generate_content
+    response = self._api_client.request(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tiwariadarsh/Desktop/Project/llm-guided-nas/.venv/lib/python3.11/site-packages/google/genai/_api_client.py", line 1750, in request
+    response = self._request(http_request, http_options, stream=False)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tiwariadarsh/Desktop/Project/llm-guided-nas/.venv/lib/python3.11/site-packages/google/genai/_api_client.py", line 1537, in _request
+    return self._retry(self._request_once, http_request, stream)  # type: ignore[no-any-return]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tiwariadarsh/Desktop/Project/llm-guided-nas/.venv/lib/python3.11/site-packages/tenacity/__init__.py", line 470, in __call__
+    do = self.iter(retry_state=retry_state)
+         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tiwariadarsh/Desktop/Project/llm-guided-nas/.venv/lib/python3.11/site-packages/tenacity/__init__.py", line 371, in iter
+    result = action(retry_state)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/Users/tiwariadarsh/Desktop/Project/llm-guided-nas/.venv/lib/python3.11/site-packages/tenacity/__init__.py", line 393, in <lambda>
+    self._add_action_func(lambda rs: rs.outcome.result())
+                                     ^^^^^^^^^^^^^^^^^^^
+  File "/Users/tiwariadarsh/.pyenv/versions/3.11.14/lib/python3.11/concurrent/futures/_base.py", line 449, in result
+    return self.__get_result()
+           ^^^^^^^^^^^^^^^^^^^
+  File "/Users/tiwariadarsh/.pyenv/versions/3.11.14/lib/python3.11/concurrent/futures/_base.py", line 401, in __get_result
+    raise self._exception
+  File "/Users/tiwariadarsh/Desktop/Project/llm-guided-nas/.venv/lib/python3.11/site-packages/tenacity/__init__.py", line 473, in __call__
+    result = fn(*args, **kwargs)
+             ^^^^^^^^^^^^^^^^^^^
+  File "/Users/tiwariadarsh/Desktop/Project/llm-guided-nas/.venv/lib/python3.11/site-packages/google/genai/_api_client.py", line 1513, in _request_once
+    response = self._httpx_client.send(httpx_request, stream=stream)  # type: ignore[union-attr, arg-type]
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tiwariadarsh/Desktop/Project/llm-guided-nas/.venv/lib/python3.11/site-packages/httpx/_client.py", line 914, in send
+    response = self._send_handling_auth(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tiwariadarsh/Desktop/Project/llm-guided-nas/.venv/lib/python3.11/site-packages/httpx/_client.py", line 942, in _send_handling_auth
+    response = self._send_handling_redirects(
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tiwariadarsh/Desktop/Project/llm-guided-nas/.venv/lib/python3.11/site-packages/httpx/_client.py", line 979, in _send_handling_redirects
+    response = self._send_single_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tiwariadarsh/Desktop/Project/llm-guided-nas/.venv/lib/python3.11/site-packages/httpx/_client.py", line 1014, in _send_single_request
+    response = transport.handle_request(request)
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/Users/tiwariadarsh/Desktop/Project/llm-guided-nas/.venv/lib/python3.11/site-packages/httpx/_transports/default.py", line 249, in handle_request
+    with map_httpcore_exceptions():
+  File "/Users/tiwariadarsh/.pyenv/versions/3.11.14/lib/python3.11/contextlib.py", line 158, in __exit__
+    self.gen.throw(typ, value, traceback)
+  File "/Users/tiwariadarsh/Desktop/Project/llm-guided-nas/.venv/lib/python3.11/site-packages/httpx/_transports/default.py", line 118, in map_httpcore_exceptions
+    raise mapped_exc(message) from exc
+httpx.RemoteProtocolError: Server disconnected without sending a response.
+Direct use of automatic function calling (AFC) in Models.generate_content is not recommended. Instead, we recommend to use AFC in Chat.send_message. Similarly, direct use of AFC in Models.generate_content_stream is not recommended. Instead, we recommend to use AFC in Chat.send_message_stream.
+Direct use of automatic function calling (AFC) in Models.generate_content is not recommended. Instead, we recommend to use AFC in Chat.send_message. Similarly, direct use of AFC in Models.generate_content_stream is not recommended. Instead, we recommend to use AFC in Chat.send_message_stream.
+[2026-12-14 17:31:29] Try to use the default NATS-Bench (topology) path from fast_mode=True and path=None.
+wrote results/runs/llm_seed19.jsonl
+best valid 91.553 (test 94.363, idx 9930) | distinct 25 of 25 queries
