@@ -2,7 +2,7 @@ import json, glob
 from collections import defaultdict
 from statistics import median
 
-OPTIMUM = 94.37
+OPTIMUM = 94.37333333333333
 CHECKPOINTS = [10, 20, 50]
 
 runs = defaultdict(list)
