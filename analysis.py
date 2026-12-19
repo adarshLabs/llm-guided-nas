@@ -1,6 +1,7 @@
 import json, glob
 from collections import defaultdict
 from statistics import median
+import numpy as np
 
 OPTIMUM = 94.37333333333333
 CHECKPOINTS = [10, 20, 50]
@@ -25,14 +26,13 @@ for (method, seed), rows in runs.items():
         if r["valid"] > best_valid:
             best_valid, best_test = r["valid"], r["test"]
         if i in CHECKPOINTS:
-            regrets[(method, i)].append(OPTIMUM - best_test)
+            regrets[(method, i)].append((seed, OPTIMUM - best_test))
 
     for k in CHECKPOINTS:
-           if len(rows) < k: regrets[(method, k)].append(OPTIMUM - best_test)
+           if len(rows) < k: regrets[(method, k)].append((seed, OPTIMUM - best_test))
 
 for method in ["random", "re", "ls", "llm"]:
-    line = [f"{method:7s}"]
     for k in CHECKPOINTS:
-        vals = regrets[(method, k)]
-        line.append(f"@{k}: {median(vals):.3f} (n={len(vals)})")
-    print("  ".join(line))
+        vals = [v for _, v in regrets[(method, k)]]
+        q25, q75 = np.percentile(vals, [25, 75])
+        print(f"{method:7s} @{k:<3d} median {median(vals):.3f}  IQR [{q25:.3f}, {q75:.3f}]  n={len(vals)}")
