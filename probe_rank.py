@@ -37,7 +37,7 @@ def main():
             continue
         a = acc[idx]
         ranks.append(1+ sum(x>a for x in acc))
-        r['idx'], r['text'], r['rank'] = idx, a, ranks[-1]
+        r['idx'], r['test'], r['rank'] = idx, a, ranks[-1]
         pass
     best = max(acc)
     print("median rank:", median(ranks))

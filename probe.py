@@ -9,7 +9,7 @@ import json, time, os
 
 
 
-CALLS = 3
+CALLS = 50
 OUT = Path("results/probe_gemini.jsonl")
 
 def main():
