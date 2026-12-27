@@ -7,4 +7,4 @@
 
 Both runs start from the same 5 random cells. One seed each. No conclusion yet.
 
-Recall probe: n = 50, the last 50 rows of `probe_gemini.jsonl`. The first 32 rows are from an interrupted run. The median rank is 167 either way.
+Recall probe: n = 50 (`probe_gemini.jsonl`). Median rank 167 of 15,625; the best cell was never proposed.
