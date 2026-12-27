@@ -23,7 +23,7 @@ def main():
     records = module.main(seed=args.seed, budget=args.budget, write_files=False, api=api, **extra)
     os.makedirs(out_dir, exist_ok=True)
     with open(path, "w") as f:
-        f.write(json.dumps({"method": args.method, "seed": args.seed}) + "\n")
+        f.write(json.dumps({"method": name, "seed": args.seed}) + "\n")
         for q, (idx, valid, test) in enumerate(records):
             f.write(json.dumps({"query": q, "idx": idx, "valid": valid, "test": test}) + "\n")
     
