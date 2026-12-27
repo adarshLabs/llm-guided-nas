@@ -66,7 +66,50 @@ def build_prompt(arch_list, fmt=as_adjacency):
     Reply with the architecture string and nothing else. No explanation, no markdown, no code fences."""
 
 
-def main(seed=SEED, budget=MAX_QUERIES, write_files=True, api=None):
+
+# ---------- disguised search ----------
+EDGES = [(0, 1), (0, 2), (1, 2), (0, 3), (1, 3), (2, 3)]
+
+
+def make_disguise(seed):
+    r = random.Random(seed)
+    tokens = ["op_A", "op_B", "op_C", "op_D", "op_E"]
+    r.shuffle(tokens)
+    enc = dict(zip(OPS, tokens))
+    dec = {token: op for op, token in enc.items()}
+    return enc, dec
+
+
+def encode(arch, enc):
+    return ", ".join(enc[op] for _, _, op in arch.edges)
+
+
+def parse_disguised(text, dec):
+    if not isinstance(text, str):
+        return None
+    tokens = re.findall(r"op_[A-E]", text)
+    if len(tokens) != 6:
+        return None
+    return ArchConfig([[f, t, dec[k]] for (f, t), k in zip(EDGES, tokens)])
+
+
+def build_disguised_prompt(arch_list, enc):
+    history = "\n".join(
+        f"{encode(arch, enc)}  Score: {acc:.2f}" for arch, acc in arch_list
+    )
+    return f"""You are searching for the design with the highest score.
+        A design has 4 points, numbered 0 to 3. Point 0 is the input and point 3 is the output.
+        There are exactly 6 connections, always in this order: 0->1, 0->2, 1->2, 0->3, 1->3, 2->3.
+        Each connection uses exactly one operation from this set: op_A, op_B, op_C, op_D, op_E.
+        A design is written as 6 operations separated by commas, in the connection order above.
+        Example: op_A, op_B, op_C, op_D, op_E, op_A
+        Designs already evaluated, with their scores (higher is better):
+        {history}
+        Propose ONE new design that does not appear above and that you expect to score higher.
+        Reply with the 6 operations and nothing else. No explanation, no markdown."""
+
+def main(seed=SEED, budget=MAX_QUERIES, write_files=True, api=None, disguise=False):
+    enc, dec = make_disguise(seed)
     client = genai.Client(api_key=os.environ["GEMINI_API_KEY"], http_options=types.HttpOptions(retry_options=types.HttpRetryOptions(
         attempts=10, initial_delay=5, max_delay=120)))
     if api is None:
@@ -85,7 +128,8 @@ def main(seed=SEED, budget=MAX_QUERIES, write_files=True, api=None):
             "llm_seed": LLM_SEED,
             "model": MODEL,
             "temperature": TEMPERATURE,
-            "fmt": fmt.__name__,
+            "fmt": "disguised" if disguise else fmt.__name__,
+            "disguise":disguise,
             **fields,
         }
         with LOG_PATH.open("a") as f:
@@ -111,8 +155,9 @@ def main(seed=SEED, budget=MAX_QUERIES, write_files=True, api=None):
         log(phase="seed", iteration=-1, arch_str=arch.to_arch_str(),
             idx=idx, accuracy=acc,test_accuracy=test, parse_ok=True)
 
-    prompt = build_prompt(arch_list, fmt)
-
+    prompt = build_disguised_prompt(arch_list, enc) if disguise else build_prompt(arch_list, fmt)
+    if disguise:
+        print(prompt)
     seen = {a.to_arch_str() for a, _ in arch_list}
     queries = calls = 0
     while len(records)< budget and calls < budget:
@@ -123,7 +168,7 @@ def main(seed=SEED, budget=MAX_QUERIES, write_files=True, api=None):
                                                 seed=LLM_SEED)).text
         calls += 1
         
-        result_arch = parse_response(text)
+        result_arch = parse_disguised(text, dec) if disguise else parse_response(text)
         if result_arch is None:
             print(f"iter {calls - 1}: PARSE FAIL <- {text[:90]!r}")
             log(phase="search", iteration=calls - 1, query=None, raw_response=text,
@@ -149,7 +194,7 @@ def main(seed=SEED, budget=MAX_QUERIES, write_files=True, api=None):
 
         arch_list.append((result_arch, accuracy))
         records.append((idx, accuracy, test))
-        prompt  = build_prompt(arch_list, fmt)
+        prompt  = build_disguised_prompt(arch_list, enc) if disguise else build_prompt(arch_list, fmt)
 
     log(phase="end", iteration=calls - 1, query=queries,
         stop_reason="budget" if len(records) >= budget else "call_cap")
