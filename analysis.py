@@ -18,6 +18,11 @@ for path in sorted(glob.glob("results/runs/llm_seed*.jsonl")):
     lines = open(path).read().splitlines()
     runs[("llm", json.loads(lines[0])["seed"])] = [json.loads(l) for l in lines[1:]]
 
+
+for path in sorted(glob.glob("results/runs/disguised_seed*.jsonl")):
+    lines = open(path).read().splitlines()
+    runs[("disguised", json.loads(lines[0])["seed"])] = [json.loads(l) for l in lines[1:]]
+
 regrets = defaultdict(list)
 for (method, seed), rows in runs.items():
     rows.sort(key=lambda r: r["query"])
@@ -31,7 +36,7 @@ for (method, seed), rows in runs.items():
     for k in CHECKPOINTS:
            if len(rows) < k: regrets[(method, k)].append((seed, OPTIMUM - best_test))
 
-for method in ["random", "re", "ls", "llm"]:
+for method in ["random", "re", "ls", "llm", "disguised"]:
     for k in CHECKPOINTS:
         vals = [v for _, v in regrets[(method, k)]]
         q25, q75 = np.percentile(vals, [25, 75])
@@ -43,14 +48,14 @@ import matplotlib
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt
 
-METHODS = ["random", "re", "ls", "llm"]
+METHODS = ["random", "re", "ls", "llm", "disguised"]
 NAMES = {"random": "Random search", "re": "Regularized evolution",
-         "ls": "Local search", "llm": "LLM-guided (ours)"}
+         "ls": "Local search", "llm": "LLM-guided (ours)", "disguised": "LLM-guided, disguised"}
 
 
 def values(method, k, seeds=None):
     """Regrets for one method at k lookups; seeds=None keeps every seed."""
-    if method == "llm":
+    if method in ("llm", "disguised"):
         seeds = None
     return [v for s, v in regrets[(method, k)] if seeds is None or s in seeds]
 
@@ -80,14 +85,14 @@ def table(title, seeds=None):
         out.append(f"| {NAMES[m]} | {len(values(m, 10, seeds))} | " + " | ".join(cells) + " |")
 
     tests, raw = [], []
-    for b in ["random", "re", "ls"]:
+    for b in ["random", "re", "ls", "disguised"]:
         for k in CHECKPOINTS:
             p = mannwhitneyu(values("llm", k), values(b, k, seeds), alternative="two-sided").pvalue
             tests.append((b, k))
             raw.append(p)
     corrected = holm(raw)
 
-    out += ["", "Mann-Whitney U, LLM vs each baseline, two-sided, Holm-corrected over 9 tests:", "",
+    out += ["", "Mann-Whitney U, LLM vs each baseline and the disguised run, two-sided, Holm-corrected over 12 tests:", "",
             "| LLM vs | lookups | raw p | Holm p |", "|---|---|---|---|"]
     for (b, k), p, c in zip(tests, raw, corrected):
         out.append(f"| {NAMES[b]} | {k} | {p:.2e} | {c:.2e} |")
