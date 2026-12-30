@@ -108,8 +108,41 @@ def build_disguised_prompt(arch_list, enc):
         Propose ONE new design that does not appear above and that you expect to score higher.
         Reply with the 6 operations and nothing else. No explanation, no markdown."""
 
-def main(seed=SEED, budget=MAX_QUERIES, write_files=True, api=None, disguise=False):
-    enc, dec = make_disguise(seed)
+def make_plain_names():
+    enc = {op: op.replace("nor_", "") for op in OPS}
+    dec = {name: op for op, name in enc.items()}
+    return enc, dec
+
+def parse_hidden(text, dec):
+    if not isinstance(text, str):
+        return None
+
+    tokens = re.findall("|".join(dec), text)
+
+    if len(tokens)!=6:
+        return None
+
+    return ArchConfig([[frm, to, dec[k]] for (frm, to), k in zip(EDGES, tokens) ])
+
+def build_hidden_prompt(arch_list, enc):
+    history = "\n".join(
+        f"{encode(arch, enc)}  Score: {acc:.2f}" for arch, acc in arch_list
+    )
+    return f"""You are searching for the network cell with the highest validation accuracy on an image-classification benchmark.
+        A design has 4 points, numbered 0 to 3. Point 0 is the input and point 3 is the output.
+        There are exactly 6 connections, always in this order: 0->1, 0->2, 1->2, 0->3, 1->3, 2->3.
+        Each connection uses exactly one operation from this set: none, skip_connect, conv_1x1, conv_3x3, avg_pool_3x3.
+        A design is written as 6 operations separated by commas, in the connection order above.
+        Example: none, skip_connect, conv_1x1, conv_3x3, avg_pool_3x3, none
+        Designs already evaluated, with their scores (higher is better):
+        {history}
+        Propose ONE new design that does not appear above and that you expect to score higher.
+        Reply with the 6 operations and nothing else. No explanation, no markdown."""
+
+
+
+def main(seed=SEED, budget=MAX_QUERIES, write_files=True, api=None, disguise=False, hide=False):
+    enc, dec = make_plain_names() if hide else make_disguise(seed)
     client = genai.Client(api_key=os.environ["GEMINI_API_KEY"], http_options=types.HttpOptions(retry_options=types.HttpRetryOptions(
         attempts=10, initial_delay=5, max_delay=120)))
     if api is None:
@@ -128,7 +161,7 @@ def main(seed=SEED, budget=MAX_QUERIES, write_files=True, api=None, disguise=Fal
             "llm_seed": LLM_SEED,
             "model": MODEL,
             "temperature": TEMPERATURE,
-            "fmt": "disguised" if disguise else fmt.__name__,
+            "fmt": "hidden" if hide else "disguised" if disguise else fmt.__name__,
             "disguise":disguise,
             **fields,
         }
@@ -155,9 +188,24 @@ def main(seed=SEED, budget=MAX_QUERIES, write_files=True, api=None, disguise=Fal
         log(phase="seed", iteration=-1, arch_str=arch.to_arch_str(),
             idx=idx, accuracy=acc,test_accuracy=test, parse_ok=True)
 
-    prompt = build_disguised_prompt(arch_list, enc) if disguise else build_prompt(arch_list, fmt)
-    if disguise:
+    def make_prompt():
+        if hide:
+            return build_hidden_prompt(arch_list, enc)
+        if disguise:
+            return build_disguised_prompt(arch_list, enc)
+        return build_prompt(arch_list, fmt)
+
+    def parse(text):
+        if hide:
+            return parse_hidden(text, dec)
+        if disguise:
+            return parse_disguised(text, dec)
+        return parse_response(text)
+
+    prompt = make_prompt()
+    if disguise or hide:
         print(prompt)
+
     seen = {a.to_arch_str() for a, _ in arch_list}
     queries = calls = 0
     while len(records)< budget and calls < budget:
@@ -168,7 +216,7 @@ def main(seed=SEED, budget=MAX_QUERIES, write_files=True, api=None, disguise=Fal
                                                 seed=LLM_SEED)).text
         calls += 1
         
-        result_arch = parse_disguised(text, dec) if disguise else parse_response(text)
+        result_arch = parse(text)
         if result_arch is None:
             print(f"iter {calls - 1}: PARSE FAIL <- {text[:90]!r}")
             log(phase="search", iteration=calls - 1, query=None, raw_response=text,

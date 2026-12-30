@@ -9,6 +9,7 @@ def parse_args():
     parser.add_argument("--budget", type=int, default=100)
     parser.add_argument("--dataset", choices=["cifar10"], default="cifar10")
     parser.add_argument("--disguise", action="store_true")
+    parser.add_argument("--hide-benchmark", action="store_true")
     return parser.parse_args()
 
 def main():
@@ -16,10 +17,10 @@ def main():
 
     module = {"random": random_baseline, "re": re_baseline, "ls": ls_baseline, "llm":controller}[args.method]
     out_dir = "results/runs"
-    name = "disguised" if args.disguise else args.method
+    name = "hidden" if args.hide_benchmark else "disguised" if args.disguise else args.method
     path = os.path.join(out_dir, f"{name}_seed{args.seed}.jsonl")
     api = create(None, 'tss', verbose=False, fast_mode=True)
-    extra = {"disguise": True} if args.disguise else {}
+    extra = {"hide": True} if args.hide_benchmark else {"disguise": True} if args.disguise else {}
     records = module.main(seed=args.seed, budget=args.budget, write_files=False, api=api, **extra)
     os.makedirs(out_dir, exist_ok=True)
     with open(path, "w") as f:
