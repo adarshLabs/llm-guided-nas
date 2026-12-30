@@ -242,7 +242,7 @@ def main(seed=SEED, budget=MAX_QUERIES, write_files=True, api=None, disguise=Fal
 
         arch_list.append((result_arch, accuracy))
         records.append((idx, accuracy, test))
-        prompt  = build_disguised_prompt(arch_list, enc) if disguise else build_prompt(arch_list, fmt)
+        prompt = make_prompt()
 
     log(phase="end", iteration=calls - 1, query=queries,
         stop_reason="budget" if len(records) >= budget else "call_cap")
